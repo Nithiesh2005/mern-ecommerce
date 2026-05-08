@@ -1,0 +1,69 @@
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import api from '../../utils/api';
+
+export const registerUser = createAsyncThunk('auth/registerUser', async (userData) => {
+  const response = await api.post('/auth/register', userData);
+  localStorage.setItem('token', response.data.token);
+  return response.data;
+});
+
+export const loginUser = createAsyncThunk('auth/loginUser', async (credentials) => {
+  const response = await api.post('/auth/login', credentials);
+  localStorage.setItem('token', response.data.token);
+  return response.data;
+});
+
+export const getProfile = createAsyncThunk('auth/getProfile', async () => {
+  const response = await api.get('/auth/profile');
+  return response.data.user;
+});
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState: {
+    user: null,
+    token: localStorage.getItem('token') || null,
+    loading: false,
+    error: null,
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(registerUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(registerUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+        state.token = action.payload.token;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
+      .addCase(loginUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(loginUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+        state.token = action.payload.token;
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
+      .addCase(getProfile.fulfilled, (state, action) => {
+        state.user = action.payload;
+      });
+  },
+});
+
+export const logout = (state) => {
+  state.user = null;
+  state.token = null;
+  localStorage.removeItem('token');
+};
+
+export default authSlice.reducer;

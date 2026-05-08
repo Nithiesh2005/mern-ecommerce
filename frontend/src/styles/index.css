@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --primary: #0f172a;
+  --secondary: #22c55e;
+  --accent: #38bdf8;
+  --surface: #ffffff;
+  --muted: #475569;
+  --border: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased bg-slate-50 text-slate-900;
+  background-image: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.10), transparent 22%);
+}
+
+::selection {
+  background-color: rgba(59, 130, 246, 0.20);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.glass-card {
+  @apply rounded-[32px] border border-white/70 bg-white/80 p-6 shadow-[0_36px_120px_-70px_rgba(15,23,42,0.25)] backdrop-blur-xl;
+}
+
+.hero-card {
+  @apply rounded-[36px] bg-white/90 p-8 shadow-[0_40px_120px_-80px_rgba(15,23,42,0.35)];
+}
+
+.card-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.line-clamp-2 {
+  @apply overflow-hidden text-ellipsis whitespace-normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-3 {
+  @apply overflow-hidden text-ellipsis whitespace-normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
